@@ -41,6 +41,8 @@ export const request = {
     apiClient.post(url, data, config),
   put: <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> =>
     apiClient.put(url, data, config),
+  patch: <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> =>
+    apiClient.patch(url, data, config),
   delete: <T = any>(url: string, config?: AxiosRequestConfig): Promise<T> =>
     apiClient.delete(url, config),
 }

@@ -383,6 +383,49 @@ html, body {
   }
 }
 
+@media (max-width: 600px) {
+  .app-header {
+    gap: 8px;
+    padding: 0 8px !important;
+  }
+
+  .header-brand {
+    flex: 1;
+    min-width: 0;
+    gap: 6px !important;
+  }
+
+  .header-brand img {
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0;
+  }
+
+  .header-brand .ant-typography {
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  .header-brand .ant-tag {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+    gap: 0 !important;
+  }
+
+  .header-user,
+  .header-action-label {
+    display: none !important;
+  }
+
+  .header-actions .ant-btn {
+    padding-inline: 6px;
+  }
+}
+
 @media (max-width: 576px) {
   .ant-card-body {
     padding: var(--padding-base) !important;

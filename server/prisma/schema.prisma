@@ -90,24 +90,44 @@ model MerchantMapping {
 
 model Plan {
   id          Int         @id @default(autoincrement())
+  taskType    String      @default("personal") @map("task_type") // personal | channel
+  userId      Int?        @map("user_id") // 个人事项归属用户；渠道待办为 null
+  channel     String?     // 渠道待办所属渠道
   title       String
   content     String?
+  listName    String      @default("日程计划") @map("list_name")
+  dueDate     DateTime?   @map("due_date") // 独立截止时间，与排期结束时间不同
   priority    Int         // 1-5, P1 highest
   status      String      @default("pending") // pending, in_progress, completed, delayed
-  startDate   DateTime    @map("start_date")
-  endDate     DateTime    @map("end_date")
+  startDate   DateTime?   @map("start_date")
+  endDate     DateTime?   @map("end_date")
   progress    Int         @default(0) // 0-100
   tag         String?
   tagIcon     String?     @map("tag_icon")
+  createdBy   String?     @map("created_by")
+  completedBy String?     @map("completed_by")
+  completedAt DateTime?   @map("completed_at")
   createdAt   DateTime    @default(now()) @map("created_at")
   updatedAt   DateTime    @updatedAt @map("updated_at")
   milestones  Milestone[]
 
+  @@index([taskType, userId])
+  @@index([taskType, channel])
   @@index([startDate])
   @@index([endDate])
+  @@index([dueDate])
   @@index([priority])
   @@index([status])
   @@map("plans")
+}
+
+model SystemSetting {
+  key       String   @id
+  value     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
 }
 
 model Milestone {

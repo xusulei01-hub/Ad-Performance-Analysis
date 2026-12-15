@@ -14,6 +14,8 @@ import aiReportRoutes from './routes/aiReportRoutes'
 import creativeRoutes from './routes/creativeRoutes'
 import authRoutes from './routes/authRoutes'
 import userRoutes from './routes/userRoutes'
+import channelTaskRoutes from './routes/channelTaskRoutes'
+import { ensureScheduleSeed } from './services/scheduleSeedService'
 
 const app = express()
 const PORT = process.env.PORT || 3001
@@ -40,6 +42,7 @@ app.use('/api/v1/overview', authenticate, overviewRoutes)
 app.use('/api/v1/channels', authenticate, channelRoutes)
 app.use('/api/v1/merchants', authenticate, merchantRoutes)
 app.use('/api/v1/plans', authenticate, planRoutes)
+app.use('/api/v1/channel-tasks', authenticate, channelTaskRoutes)
 app.use('/api/v1/targets', authenticate, targetRoutes)
 app.use('/api/v1/ai', authenticate, aiRoutes)
 app.use('/api/v1/ai-reports', authenticate, aiReportRoutes)
@@ -56,6 +59,13 @@ process.on('uncaughtException', (err) => {
   console.error('[uncaughtException]', err)
 })
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`)
-})
+ensureScheduleSeed()
+  .then((result) => {
+    if (result.seeded) console.log(`[schedule] 已一次性初始化 ${result.count} 项事项`)
+  })
+  .catch((err) => console.error('[schedule] 初始事项导入失败：', err))
+  .finally(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`)
+    })
+  })

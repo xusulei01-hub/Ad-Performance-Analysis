@@ -331,20 +331,40 @@ export interface Milestone {
   sortOrder: number
 }
 
+export type PlanTaskType = 'personal' | 'channel'
+
 export interface Plan {
   id: number
+  taskType: PlanTaskType
+  userId?: number | null
+  channel?: string | null
   title: string
   content?: string | null
+  listName: string
+  dueDate?: string | null
   priority: number
   status: string
-  startDate: string
-  endDate: string
+  startDate: string | null
+  endDate: string | null
   progress: number
   tag?: string | null
   tagIcon?: string | null
+  createdBy?: string | null
+  completedBy?: string | null
+  completedAt?: string | null
   createdAt: string
   updatedAt: string
   milestones: Milestone[]
+}
+
+export interface PersonalPlanBoard {
+  items: Plan[]
+  stats: { total: number; scheduled: number; unscheduled: number; completed: number }
+}
+
+export interface ChannelTaskBoard {
+  items: Plan[]
+  stats: { total: number; active: number; overdue: number; dueToday: number; completedThisWeek: number }
 }
 
 export interface Target {

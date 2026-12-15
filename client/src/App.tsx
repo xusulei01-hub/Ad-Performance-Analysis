@@ -14,6 +14,7 @@ import CreativeManagement from '@pages/CreativeManagement'
 import Schedule from '@pages/Schedule'
 import AIReportHistory from '@pages/AIReportHistory'
 import UserManagement from '@pages/UserManagement'
+import ChannelTasks from '@pages/ChannelTasks'
 
 function AppInit() {
   const loadFromStorage = useAuthStore((s) => s.loadFromStorage)
@@ -57,6 +58,14 @@ function AppInit() {
               }
             />
             <Route path="/schedule" element={<Schedule />} />
+            <Route
+              path="/channel-tasks"
+              element={
+                <AdminRoute>
+                  <ChannelTasks />
+                </AdminRoute>
+              }
+            />
             <Route path="/creatives" element={<CreativeManagement />} />
             <Route path="/ai-reports" element={<AIReportHistory />} />
             <Route

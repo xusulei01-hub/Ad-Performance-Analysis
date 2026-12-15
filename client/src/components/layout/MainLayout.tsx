@@ -10,6 +10,7 @@ import {
   LogoutOutlined,
   SettingOutlined,
   PictureOutlined,
+  UnorderedListOutlined,
 } from '@ant-design/icons'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useRefresh } from '@components/layout/RefreshContext'
@@ -18,9 +19,18 @@ import { useAuthStore } from '@stores/authStore'
 const { Header, Sider, Content, Footer } = Layout
 const { Title } = Typography
 
-const CURRENT_VERSION = '3.1'
+const CURRENT_VERSION = '3.2'
 
 const CHANGELOG = [
+  {
+    version: '3.2',
+    date: '2026-12-15',
+    changes: [
+      '渠道待办：管理员专属渠道事项看板，支持优先级、截止时间、完成记录和后端权限隔离',
+      '日程表升级：个人事项甘特排期支持拖拽移动、缩放和待排期管理',
+      '保留月历、Top5 待办和里程碑，新增事项搜索与状态筛选',
+    ],
+  },
   {
     version: '3.1',
     date: '2026-09-09',
@@ -160,6 +170,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         icon: <CalendarOutlined />,
         label: <Link to="/schedule">日程表</Link>,
       },
+      ...(isAdmin ? [{
+        key: '/channel-tasks',
+        icon: <UnorderedListOutlined />,
+        label: <Link to="/channel-tasks">渠道待办</Link>,
+      }] : []),
       {
         key: 'ad-management',
         icon: <DashboardOutlined />,
@@ -242,6 +257,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
     <Layout style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header
+        className="app-header"
         style={{
           backgroundColor: '#FFFFFF',
           padding: '0 var(--padding-extra-loose)',
@@ -255,7 +271,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           lineHeight: '60px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--margin-loose)' }}>
+        <div className="header-brand" style={{ display: 'flex', alignItems: 'center', gap: 'var(--margin-loose)' }}>
           <Button
             type="text"
             icon={<MenuOutlined />}
@@ -307,9 +323,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             v{CURRENT_VERSION}
           </Tag>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           {user && (
-            <Space size="small">
+            <Space className="header-user" size="small">
               <Tag color={isAdmin ? 'gold' : 'blue'} style={{ margin: 0 }}>
                 {isAdmin ? '管理员' : '渠道用户'}
               </Tag>
@@ -325,7 +341,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             onClick={handleRefresh}
             style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--font-size-small)' }}
           >
-            刷新数据
+            <span className="header-action-label">刷新数据</span>
           </Button>
           <Button
             type="text"
@@ -333,7 +349,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             onClick={handleLogout}
             style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--font-size-small)' }}
           >
-            退出
+            <span className="header-action-label">退出</span>
           </Button>
         </div>
       </Header>
@@ -421,6 +437,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 '/merchant-analysis': { parent: '期商买断', label: '期商分析' },
                 '/merchant-data': { parent: '期商买断', label: '期商数据' },
                 '/schedule': { parent: '', label: '日程表' },
+                '/channel-tasks': { parent: '', label: '渠道待办' },
                 '/creatives': { parent: '', label: '素材管理' },
                 '/ai-reports': { parent: '', label: '历史报告' },
                 '/user-management': { parent: '', label: '用户管理' },
